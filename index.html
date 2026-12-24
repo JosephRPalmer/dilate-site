@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Dilate: how flying changes how much you age</title>
+<meta name="description" content="Dilate adds up your flights and tells you how many billionths of a second more, or less, you have aged than a clock on the ground.">
+<link rel="canonical" href="https://dilate.qcqm.com/">
+<meta property="og:title" content="Dilate">
+<meta property="og:description" content="Dilate adds up your flights and tells you how many billionths of a second more, or less, you have aged than a clock on the ground.">
+<meta property="og:url" content="https://dilate.qcqm.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="name" href="./">Dilate</a>
+  <nav aria-label="Site"><a href="support/">Support</a><a href="privacy/">Privacy</a></nav>
+</header>
+<main class="wrap" id="main">
+<section class="hero">
+  <h1><span>Flying changes how much you age.</span> <span>By billionths of a second.</span></h1>
+  <p>Dilate adds up your flights and tells you how much more, or less, you have aged than a clock that never left the ground.</p>
+  <p class="status">For iPhone. In testing now.</p>
+</section>
+
+<!-- The lines and every figure on this page come from the app's engine: swift run --package-path scripts/website-chart -->
+<figure class="climb">
+  <div class="plot">
+    <svg viewBox="0 0 1000 400" preserveAspectRatio="none" role="img" aria-label="Two flights between London and New York compared with a clock on the ground. Flying west ends 39 nanoseconds ahead. Flying east ends 4.6 nanoseconds ahead.">
+      <line class="ground" x1="0" y1="400" x2="1000" y2="400"/>
+      <polyline class="east" pathLength="1" points="0,400 47,398.5 96,396.2 145,393.9 195,391.6 244,389.2 293,386.9 342,384.6 392,382.2 441,379.9 490,377.6 539,375.2 589,372.9 638,370.6 687,368.2 736,365.9 786,363.6 835,361.2 884,358.9 933,356.6 983,354.2 1000,354.1"/>
+      <polyline class="west" pathLength="1" points="0,400 47,383.9 96,364.5 145,345.2 195,325.8 244,306.5 293,287.1 342,267.8 392,248.4 441,229.0 490,209.7 539,190.3 589,171.0 638,151.6 687,132.3 736,112.9 786,93.6 835,74.3 884,54.9 933,35.6 983,16.2 1000,11.6"/>
+    </svg>
+    <p class="end w"><strong>+39 ns</strong>London to New York</p>
+    <p class="end e"><strong>+4.6 ns</strong>New York to London</p>
+  </div>
+  <p class="base">A clock on the ground</p>
+  <figcaption>The same 5,555 km, flown both ways. Your clock pulls ahead of the one on the ground all the way across, but much faster going west.</figcaption>
+</figure>
+
+<section class="section">
+  <h2>Three things change your clock</h2>
+  <p class="intro">Two of them are the same in both directions. The third is Earth’s spin, and it’s why flying west ages you a little more than flying east.</p>
+  <table>
+    <thead><tr><th scope="col"><span class="muted">Effect</span></th><th scope="col"><span class="wide">London to</span><span class="narrow">To</span> New York</th><th scope="col"><span class="wide">New York to</span><span class="narrow">To</span> London</th></tr></thead>
+    <tbody>
+    <tr><th scope="row"><b>Altitude</b><span class="muted">Gravity is weaker higher up, so your clock runs faster.</span></th><td>+28.8 ns<span class="bar" aria-hidden="true"><i style="left:35.0%;width:49.0%"></i></span></td><td>+28.8 ns<span class="bar" aria-hidden="true"><i style="left:35.0%;width:49.0%"></i></span></td></tr>
+    <tr><th scope="row"><b>Speed</b><span class="muted">Moving clocks run slower.</span></th><td>−7.1 ns<span class="bar" aria-hidden="true"><i class=minus style="left:22.9%;width:12.1%"></i></span></td><td>−7.1 ns<span class="bar" aria-hidden="true"><i class=minus style="left:22.9%;width:12.1%"></i></span></td></tr>
+    <tr><th scope="row"><b>Earth’s spin</b><span class="muted">Flying west speeds your clock up. Flying east slows it down.</span></th><td>+17.1 ns<span class="bar" aria-hidden="true"><i style="left:35.0%;width:29.1%"></i></span></td><td>−17.1 ns<span class="bar" aria-hidden="true"><i class=minus style="left:5.9%;width:29.1%"></i></span></td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Total</th><td>+38.8 ns</td><td>+4.6 ns</td></tr></tfoot>
+  </table>
+  <p class="intro muted">These are estimates from the two airports alone, without wind. With a strong tailwind, New York to London can come out below zero: you’d age slightly less than the clock on the ground.</p>
+</section>
+
+<section class="section">
+  <h2>Your whole flying history, as one number</h2>
+  <div class="shots">
+    <figure><img src="img/home.png" width="603" height="1311" alt="Dilate’s home screen: a lifetime total in nanoseconds, with the number of flights below it."><figcaption><h3>Bring your flights</h3>Import them from Flighty, or add one by hand with two airports and a date.</figcaption></figure>
+    <figure><img src="img/history.png" width="603" height="1311" alt="The history screen: a stepped chart of the total over time, and the flights that changed it most."><figcaption><h3>See what did it</h3>Follow the total over the years, and find the flights that moved it most.</figcaption></figure>
+    <figure><img src="img/share.png" width="603" height="1311" alt="The share card, with switches for showing routes and dates, both off."><figcaption><h3>Share the number</h3>Make a card with your total. Routes and dates stay off it unless you add them.</figcaption></figure>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Small, real, and easy to misread</h2>
+  <dl class="facts">
+    <div><dt>It’s real physics</dt><dd>In 1971 Joseph Hafele and Richard Keating flew atomic clocks around the world in both directions. The clocks disagreed with the ones left behind, and the direction mattered, as relativity predicts.</dd></div>
+    <div><dt>It won’t change your life</dt><dd>A nanosecond is a billionth of a second. In that time light travels 30 cm. It has no effect on your health or on how long you live.</dd></div>
+    <div><dt>It’s an estimate</dt><dd>Dilate works from airports and flight times, and assumes a typical route, height and speed. Every result shows what it was based on.</dd></div>
+  </dl>
+</section>
+
+<section class="section">
+  <h2>Your flights stay on your iPhone</h2>
+  <p class="intro">Dilate has no accounts, analytics or ads. It goes online only to load Apple’s map when you open a flight. <a href="privacy/">Read the privacy policy</a></p>
+</section>
+</main>
+<footer class="wrap foot">
+  <p><svg class="tile-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="115" fill="#0F1012"/><g fill="none" stroke="#F4F4F0" stroke-width="26" stroke-linecap="butt" stroke-linejoin="round"><rect x="130" y="116" width="84" height="104" rx="36"/><path d="M180 190 L222 240"/></g><path d="M382 152 A36 36 0 0 0 346 116 H334 A36 36 0 0 0 298 152 V184 A36 36 0 0 0 334 220 H346 A36 36 0 0 0 382 184" fill="none" stroke="#9A9EA6" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/><path d="M130 405 V292 L172 354 L214 292 V405" fill="none" stroke="#9A9EA6" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/><path d="M310 304 L374 344 L310 384" fill="none" stroke="#2EDACB" stroke-width="20" stroke-linecap="butt" stroke-linejoin="round"/></svg><svg class="tile-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="115" fill="#F4F4F0"/><g fill="none" stroke="#0F1012" stroke-width="26" stroke-linecap="butt" stroke-linejoin="round"><rect x="130" y="116" width="84" height="104" rx="36"/><path d="M180 190 L222 240"/></g><path d="M382 152 A36 36 0 0 0 346 116 H334 A36 36 0 0 0 298 152 V184 A36 36 0 0 0 334 220 H346 A36 36 0 0 0 382 184" fill="none" stroke="#5E636B" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/><path d="M130 405 V292 L172 354 L214 292 V405" fill="none" stroke="#5E636B" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/><path d="M310 304 L374 344 L310 384" fill="none" stroke="#0E9C90" stroke-width="20" stroke-linecap="butt" stroke-linejoin="round"/></svg>Dilate by QCQM, 2026</p>
+  <nav aria-label="Footer"><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="mailto:contact@qcqm.com">contact@qcqm.com</a></nav>
+</footer>
+</body>
+</html>

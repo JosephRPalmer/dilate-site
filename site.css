@@ -1,0 +1,111 @@
+/* Contrast: every text colour is at least 4.5:1 on its background, in both themes. */
+:root{
+  --bg:#F4F4F0; --panel:#FFFFFF; --fg:#0F1012; --muted:#565B63; --line:#D5D5CF; --track:#E3E3DD;
+  --teal:#0B7A70; --amber:#8A5A00;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0F1012; --panel:#18191C; --fg:#F4F4F0; --muted:#A6AAB2; --line:#303238; --track:#2A2C31;
+    --teal:#2EDACB; --amber:#FFB23E;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--fg);font:1.0625rem/1.6 -apple-system,"SF Pro Text",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+a{color:var(--teal);text-underline-offset:.15em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:2px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;z-index:5;background:var(--bg);padding:.5rem .75rem}
+.wrap{max-width:70rem;margin:0 auto;padding:0 max(1.25rem,env(safe-area-inset-right)) 0 max(1.25rem,env(safe-area-inset-left))}
+.muted{color:var(--muted)}
+
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1.5rem;padding-top:1.5rem}
+.top a{color:var(--fg);text-decoration:none;padding:.6rem 0;display:inline-block}
+.top a:hover{text-decoration:underline}
+.top .name{font-weight:700;font-size:1.25rem}
+.top nav{display:flex;gap:1.5rem}
+.top nav a{color:var(--muted)}
+
+/* Home */
+.hero{padding-top:clamp(2.5rem,7vw,5.5rem)}
+.hero h1 span{display:block;text-wrap:balance}
+.hero h1{max-width:20ch;font-size:clamp(2.35rem,6.4vw,5rem);line-height:1.02;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.hero p{max-width:36rem;margin-top:1.5rem;font-size:clamp(1.125rem,1.7vw,1.3rem);line-height:1.5}
+.hero .status{margin-top:1rem;font-size:1.0625rem;color:var(--muted)}
+
+/* Two flights leaving the ground clock's line. The chart's right edge is arrival. */
+.climb{margin-top:clamp(2.5rem,6vw,4.5rem)}
+.plot{position:relative;height:clamp(17rem,40vw,28rem);margin-right:clamp(7.25rem,17vw,12rem)}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot polyline,.plot line{fill:none;vector-effect:non-scaling-stroke}
+.plot .ground{stroke:var(--muted);stroke-width:2}
+.plot .west,.plot .east{stroke:var(--teal);stroke-width:5;stroke-linejoin:round}
+.end{position:absolute;left:calc(100% + .9rem);width:clamp(6.5rem,16vw,11rem);line-height:1.25;font-size:.9375rem;color:var(--muted)}
+.end strong{display:block;font-size:clamp(1.6rem,4.2vw,3.1rem);line-height:1;letter-spacing:-.03em;color:var(--teal);font-weight:650;margin-bottom:.3rem;white-space:nowrap}
+.end.w{top:calc(2.9% - .8rem)}
+.end.e{top:calc(88.5% - 3.2rem)}
+.base{margin-top:.75rem;color:var(--muted);font-size:.9375rem}
+.climb figcaption{max-width:42rem;margin-top:1.75rem}
+@media (prefers-reduced-motion:no-preference){
+  .plot .west,.plot .east{stroke-dasharray:1;stroke-dashoffset:1;animation:fly 1.6s .2s cubic-bezier(.3,.1,.2,1) forwards}
+  @keyframes fly{to{stroke-dashoffset:0}}
+}
+
+.section{padding-top:clamp(5rem,11vw,8.5rem)}
+.section h2,.page h1{font-size:clamp(1.8rem,3.8vw,2.9rem);line-height:1.08;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.section h2{max-width:22ch}
+.section .intro{max-width:40rem;margin-top:1.1rem}
+
+table{width:100%;border-collapse:collapse;margin-top:2.25rem;table-layout:fixed}
+th,td{padding:1.1rem 0;text-align:left;vertical-align:top;border-top:1px solid var(--line);font-weight:400}
+thead th{border-top:0;padding:0 0 .75rem;color:var(--muted)}
+th:first-child{width:44%;padding-right:clamp(1rem,4vw,4rem)}
+td,thead th:not(:first-child){padding-right:clamp(.75rem,3vw,2.5rem);white-space:nowrap}
+tbody th b{display:block;font-weight:650;font-size:1.1875rem}
+tbody td{font-size:1.1875rem;font-weight:600}
+/* Zero is 35% of the way along, so the bars run left or right of it on one scale: 1 ns = 1.7%. */
+.bar{display:block;position:relative;height:.5rem;margin-top:.6rem;background:var(--track)}
+.bar i{position:absolute;top:0;bottom:0;background:var(--teal)}
+.bar i.minus{background:var(--amber)}
+tfoot th,tfoot td{font-weight:700;font-size:1.1875rem;border-top:2px solid var(--fg)}
+.narrow{display:none}
+
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,4vw,3.5rem);margin-top:2.75rem}
+.shots img{display:block;width:100%;height:auto;border-radius:clamp(1.25rem,3vw,2.4rem);border:1px solid var(--line)}
+.shots figcaption{margin-top:1.1rem;color:var(--muted)}
+.shots h3{font-size:1.1875rem;color:var(--fg)}
+@media (max-width:43rem){
+  .shots{grid-template-columns:1fr;gap:2.75rem}
+  .shots img{max-width:17rem}
+  th:first-child{width:42%;padding-right:1rem}
+  tbody td,tfoot td,tfoot th{font-size:1.0625rem}
+  .wide{display:none}
+  .narrow{display:inline}
+}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:2rem clamp(1.25rem,4vw,3.5rem);margin-top:2.25rem}
+.facts dt{font-weight:650;font-size:1.1875rem}
+.facts dd{margin-top:.35rem;color:var(--muted)}
+
+/* Support and privacy */
+.page{max-width:44rem;padding-top:clamp(2.5rem,6vw,4.5rem)}
+.page>p,.page>ul{margin-top:1.1rem}
+.page h2{margin-top:3rem;font-size:1.4rem;line-height:1.25;letter-spacing:-.01em}
+.page h2+p,.page h2+ul{margin-top:.6rem}
+.page ul{padding-left:1.2rem}
+.page li+li{margin-top:.5rem}
+.page details{border-bottom:1px solid var(--line)}
+.page h2+details{margin-top:.6rem}
+.page summary{cursor:pointer;padding:.9rem 0;font-weight:600}
+.page summary{padding-left:1.2rem;text-indent:-1.2rem}
+.page details p{padding-bottom:1rem;color:var(--muted)}
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 2rem;margin-top:clamp(5rem,11vw,8.5rem);padding-top:1.25rem;padding-bottom:max(2rem,env(safe-area-inset-bottom));color:var(--muted);font-size:.9375rem}
+.foot p{display:flex;align-items:center;gap:.6rem}
+.foot svg{width:1.6rem;height:1.6rem}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.foot a{color:var(--muted);padding:.6rem 0}
+.tile-dark{display:none}
+@media (prefers-color-scheme:dark){.tile-light{display:none}.tile-dark{display:block}}
