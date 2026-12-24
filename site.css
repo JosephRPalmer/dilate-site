@@ -93,8 +93,9 @@ h2+.era{margin-top:2.75rem}
 .result .lost{color:var(--amber)}
 @media (max-width:43rem){
   .era{grid-template-columns:minmax(0,1fr)}
-  .era h3{margin-bottom:1.25rem}
-  .era+.era{margin-top:.5rem}
+  .era h3{position:relative;margin-bottom:1.25rem;padding-left:2.25rem}
+  /* Carries the line past the group heading to the next point. */
+  .era+.era h3::before{content:"";position:absolute;left:.4375rem;top:0;bottom:-2.05rem;width:2px;background:var(--line)}
   .timeline li{grid-template-columns:minmax(0,1fr)}
   .era li:last-child::before{bottom:0}
   th:first-child{width:42%;padding-right:1rem}
